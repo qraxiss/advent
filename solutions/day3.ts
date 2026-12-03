@@ -120,70 +120,70 @@ for (const { x, y } of trees()) {
 
 console.log(FLAT_SQUARES);
 
-let ROTATED_SQUARES = 0;
-for (const { x, y } of trees()) {
-  console.log({ x, y });
+// let ROTATED_SQUARES = 0;
+// for (const { x, y } of trees()) {
+//   console.log({ x, y });
 
-  const rightMap = new Map();
-  const leftMap = new Map();
+//   const rightMap = new Map();
+//   const leftMap = new Map();
 
-  for (let leftY = 0; leftY < y; leftY++) {
-    const columnX = groupByY.get(leftY);
-    if (!columnX) {
-      break;
-    }
-    for (const leftSubX of columnX) {
-      const leftDiffX = x - leftSubX;
-      const diffY = y - leftY;
-      leftMap.set(diffY, { leftY, leftSubX, leftDiffX });
-    }
-  }
+//   for (let leftY = 0; leftY < y; leftY++) {
+//     const columnX = groupByY.get(leftY);
+//     if (!columnX) {
+//       break;
+//     }
+//     for (const leftSubX of columnX) {
+//       const leftDiffX = x - leftSubX;
+//       const diffY = y - leftY;
+//       leftMap.set(diffY, { leftY, leftSubX, leftDiffX });
+//     }
+//   }
 
-  for (let rigthY = y + 1; rigthY < LENGTH; rigthY++) {
-    const columnX = groupByY.get(rigthY);
-    if (!columnX) {
-      break;
-    }
-    for (const rigthSubX of columnX) {
-      const rigthDiffX = x - rigthSubX;
-      const diffY = rigthY - y;
-      rightMap.set(diffY, { rigthY, rigthSubX, rigthDiffX });
-    }
-  }
+//   for (let rigthY = y + 1; rigthY < LENGTH; rigthY++) {
+//     const columnX = groupByY.get(rigthY);
+//     if (!columnX) {
+//       break;
+//     }
+//     for (const rigthSubX of columnX) {
+//       const rigthDiffX = x - rigthSubX;
+//       const diffY = rigthY - y;
+//       rightMap.set(diffY, { rigthY, rigthSubX, rigthDiffX });
+//     }
+//   }
 
-  const diffs = [];
-  for (let i = 0; i < LENGTH; i++) {
-    const right = rightMap.get(i);
-    if (!right) {
-      continue;
-    }
+//   const diffs = [];
+//   for (let i = 0; i < LENGTH; i++) {
+//     const right = rightMap.get(i);
+//     if (!right) {
+//       continue;
+//     }
 
-    const left = leftMap.get(i);
-    if (!left) {
-      continue;
-    }
+//     const left = leftMap.get(i);
+//     if (!left) {
+//       continue;
+//     }
 
-    diffs.push({
-      diffY: i,
-      rightY: right.rigthY,
-      y,
-      leftY: left.leftY,
-      rigthDiffX: right.rigthDiffX,
-      leftDiffX: left.leftDiffX,
-      x,
-    });
-  }
+//     diffs.push({
+//       diffY: i,
+//       rightY: right.rigthY,
+//       y,
+//       leftY: left.leftY,
+//       rigthDiffX: right.rigthDiffX,
+//       leftDiffX: left.leftDiffX,
+//       x,
+//     });
+//   }
 
-  console.table(
-    diffs.filter(({ rigthDiffX }) =>
-      diffs.some(
-        ({ leftDiffX }) => Math.abs(leftDiffX) === Math.abs(rigthDiffX),
-      ),
-    ),
-  );
+//   console.table(
+//     diffs.filter(({ rigthDiffX }) =>
+//       diffs.some(
+//         ({ leftDiffX }) => Math.abs(leftDiffX) === Math.abs(rigthDiffX),
+//       ),
+//     ),
+//   );
 
-  // console.table(diffs);
-}
+//   // console.table(diffs);
+// }
 
 type point = {
   x: number;
