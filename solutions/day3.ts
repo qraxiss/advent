@@ -118,72 +118,34 @@ for (const { x, y } of trees()) {
   }
 }
 
+function hasTree(x: number, y: number) {
+  return terrain[x]?.[y] === 1;
+}
+
+let ROTATED_SQUARES = 0;
+for (const i of trees()) {
+  for (const j of trees()) {
+    if (i.x === j.x && i.y === j.y) {
+      continue;
+    }
+
+    const x = j.x - i.x;
+    const y = j.y - i.y;
+
+    if (!hasTree(j.x + y, j.y - x)) {
+      continue;
+    }
+
+    if (!hasTree(i.x + y, i.y - x)) {
+      continue;
+    }
+
+    ROTATED_SQUARES += 1;
+  }
+}
+
 console.log(FLAT_SQUARES);
-
-// let ROTATED_SQUARES = 0;
-// for (const { x, y } of trees()) {
-//   console.log({ x, y });
-
-//   const rightMap = new Map();
-//   const leftMap = new Map();
-
-//   for (let leftY = 0; leftY < y; leftY++) {
-//     const columnX = groupByY.get(leftY);
-//     if (!columnX) {
-//       break;
-//     }
-//     for (const leftSubX of columnX) {
-//       const leftDiffX = x - leftSubX;
-//       const diffY = y - leftY;
-//       leftMap.set(diffY, { leftY, leftSubX, leftDiffX });
-//     }
-//   }
-
-//   for (let rigthY = y + 1; rigthY < LENGTH; rigthY++) {
-//     const columnX = groupByY.get(rigthY);
-//     if (!columnX) {
-//       break;
-//     }
-//     for (const rigthSubX of columnX) {
-//       const rigthDiffX = x - rigthSubX;
-//       const diffY = rigthY - y;
-//       rightMap.set(diffY, { rigthY, rigthSubX, rigthDiffX });
-//     }
-//   }
-
-//   const diffs = [];
-//   for (let i = 0; i < LENGTH; i++) {
-//     const right = rightMap.get(i);
-//     if (!right) {
-//       continue;
-//     }
-
-//     const left = leftMap.get(i);
-//     if (!left) {
-//       continue;
-//     }
-
-//     diffs.push({
-//       diffY: i,
-//       rightY: right.rigthY,
-//       y,
-//       leftY: left.leftY,
-//       rigthDiffX: right.rigthDiffX,
-//       leftDiffX: left.leftDiffX,
-//       x,
-//     });
-//   }
-
-//   console.table(
-//     diffs.filter(({ rigthDiffX }) =>
-//       diffs.some(
-//         ({ leftDiffX }) => Math.abs(leftDiffX) === Math.abs(rigthDiffX),
-//       ),
-//     ),
-//   );
-
-//   // console.table(diffs);
-// }
+console.log(ROTATED_SQUARES / 4);
 
 type point = {
   x: number;
